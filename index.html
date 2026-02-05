@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Redirecting...</title>
+    <meta http-equiv="refresh" content="0; url=./webapp/" />
+    <script>
+      (function () {
+        var path = window.location.pathname || "/";
+        if (!path.endsWith("/")) {
+          path = path + "/";
+        }
+        window.location.replace(path + "webapp/");
+      })();
+    </script>
+  </head>
+  <body>
+    <p>
+      Redirecting to the web app. If you are not redirected,
+      <a href="./webapp/">open the app</a>.
+    </p>
+  </body>
+</html>

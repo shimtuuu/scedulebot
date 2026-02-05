@@ -1,5 +1,31 @@
-// Telegram Web App API
-const tg = window.Telegram.WebApp;
+// Telegram Web App API (with safe fallback for non-Telegram environments)
+const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : {
+    initData: '',
+    initDataUnsafe: {},
+    version: 'unknown',
+    themeParams: {},
+    ready: () => {},
+    expand: () => {},
+    setHeaderColor: () => {},
+    setBackgroundColor: () => {},
+    sendData: null,
+    close: () => {},
+    MainButton: {
+        setText: () => {},
+        onClick: () => {},
+        show: () => {},
+        hide: () => {}
+    },
+    BackButton: {
+        onClick: () => {},
+        show: () => {},
+        hide: () => {}
+    },
+    HapticFeedback: {
+        impactOccurred: () => {},
+        notificationOccurred: () => {}
+    }
+};
 
 // Debug info
 console.log('=== WebApp Debug ===');
